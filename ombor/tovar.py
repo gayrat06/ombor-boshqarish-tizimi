@@ -1,5 +1,8 @@
+import config
+
+
 def tovar_qosh(con, nom, narx, shtrix_kod=None, kategoriya_id=None,
-               min_qoldiq=10):
+               min_qoldiq=config.MIN_QOLDIQ_STANDART):
     nom = (nom or "").strip()
     if not nom:
         raise ValueError("Tovar nomi bo'sh bo'lmasligi kerak")
