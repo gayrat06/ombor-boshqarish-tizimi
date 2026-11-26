@@ -24,6 +24,14 @@ CREATE TABLE IF NOT EXISTS harakatlar(
     sana TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
     foydalanuvchi TEXT
 );
+CREATE TABLE IF NOT EXISTS foydalanuvchilar(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    login TEXT NOT NULL UNIQUE,
+    parol_xesh BLOB NOT NULL,
+    rol TEXT NOT NULL CHECK(rol IN ('admin', 'omborchi', 'sotuvchi')),
+    xato_urinish INTEGER NOT NULL DEFAULT 0,
+    blok_gacha TEXT
+);
 """
 
 
