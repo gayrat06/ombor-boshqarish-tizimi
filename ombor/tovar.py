@@ -21,7 +21,7 @@ def tovar_ol(con, tovar_id):
 
 
 def tovarlar_royxati(con):
-    return con.execute("SELECT id, nom, narx, qoldiq FROM tovarlar ORDER BY narx DESC").fetchall()
+    return con.execute("SELECT id, nom, narx, qoldiq FROM tovarlar ORDER BY nom").fetchall()
 
 
 def qidir(con, matn):
