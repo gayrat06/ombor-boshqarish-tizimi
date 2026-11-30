@@ -1,5 +1,5 @@
 import config
-from ombor import tovar
+from ombor import jurnal, tovar
 
 
 def miqdor_tekshir(qiymat):
@@ -24,6 +24,7 @@ def kirim(con, tovar_id, miqdor, foydalanuvchi=None):
     con.execute("INSERT INTO harakatlar(tovar_id, turi, miqdor, foydalanuvchi) "
                 "VALUES(?, 'kirim', ?, ?)", (tovar_id, miqdor, foydalanuvchi))
     con.commit()
+    jurnal.yoz(con, foydalanuvchi, "kirim", f"tovar={tovar_id}, miqdor={miqdor}")
     return t["qoldiq"] + miqdor
 
 
@@ -51,4 +52,5 @@ def chiqim(con, tovar_id, miqdor, foydalanuvchi=None):
     con.execute("INSERT INTO harakatlar(tovar_id, turi, miqdor, foydalanuvchi) "
                 "VALUES(?, 'chiqim', ?, ?)", (tovar_id, miqdor, foydalanuvchi))
     con.commit()
+    jurnal.yoz(con, foydalanuvchi, "chiqim", f"tovar={tovar_id}, miqdor={miqdor}")
     return holat

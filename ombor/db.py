@@ -32,6 +32,13 @@ CREATE TABLE IF NOT EXISTS foydalanuvchilar(
     xato_urinish INTEGER NOT NULL DEFAULT 0,
     blok_gacha TEXT
 );
+CREATE TABLE IF NOT EXISTS jurnal(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    vaqt TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+    foydalanuvchi TEXT,
+    amal TEXT NOT NULL,
+    tafsilot TEXT
+);
 """
 
 
