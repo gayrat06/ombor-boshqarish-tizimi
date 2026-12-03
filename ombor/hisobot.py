@@ -1,7 +1,7 @@
 def kam_qolganlar(con):
     """Qoldig'i minimal darajaga yetgan yoki undan kam tovarlar."""
     sql = ("SELECT id, nom, qoldiq, min_qoldiq FROM tovarlar "
-           "WHERE qoldiq < min_qoldiq ORDER BY qoldiq")
+           "WHERE qoldiq <= min_qoldiq ORDER BY qoldiq")
     return con.execute(sql).fetchall()
 
 
