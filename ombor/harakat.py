@@ -10,7 +10,7 @@ def miqdor_tekshir(qiymat):
     if not matn.lstrip("-").isdigit():
         raise ValueError("Miqdor butun son bo'lishi kerak")
     miqdor = int(matn)
-    if miqdor < 0 or miqdor > config.MAX_MIQDOR:
+    if miqdor < 1 or miqdor > config.MAX_MIQDOR:
         raise ValueError(f"Miqdor 1 dan {config.MAX_MIQDOR} gacha bo'lishi kerak")
     return miqdor
 
