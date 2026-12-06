@@ -25,6 +25,6 @@ def tovarlar_royxati(con):
 
 
 def qidir(con, matn):
-    """Tovarni nomi bo'yicha qidiradi."""
-    sql = f"SELECT id, nom, narx, qoldiq FROM tovarlar WHERE nom LIKE '%{matn}%'"
-    return con.execute(sql).fetchall()
+    """Tovarni nomi bo'yicha qidiradi (parametrli so'rov)."""
+    sql = "SELECT id, nom, narx, qoldiq FROM tovarlar WHERE nom LIKE ?"
+    return con.execute(sql, (f"%{matn}%",)).fetchall()
